@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscrição no Evento</title>
+
+  <style>
+    :root {
+      --vinho: #7b1e2b;
+      --vinho-escuro: #5a1520;
+      --preto: #111111;
+      --cinza: #666666;
+      --claro: #f8f6f4;
+      --branco: #ffffff;
+      --borda: #d9d9d9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background-color: var(--claro);
+      color: var(--preto);
+      min-height: 100vh;
+    }
+
+    .topo {
+      background: linear-gradient(135deg, var(--vinho), var(--vinho-escuro));
+      color: var(--branco);
+      text-align: center;
+      padding: 36px 20px;
+    }
+
+    .topo p {
+      margin-top: 8px;
+      font-size: 1rem;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 35px auto;
+      padding: 0 20px 40px;
+    }
+
+    .form-card {
+      background-color: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      padding: 30px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    }
+
+    h1 {
+      font-size: 2rem;
+    }
+
+    h2 {
+      color: var(--vinho);
+      margin-bottom: 8px;
+      font-size: 1.5rem;
+    }
+
+    .subtexto {
+      color: var(--cinza);
+      margin-bottom: 24px;
+    }
+
+    .grupo {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+      font-size: 1rem;
+      background-color: #fff;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--vinho);
+      box-shadow: 0 0 0 3px rgba(123, 30, 43, 0.12);
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      background-color: var(--vinho);
+      color: var(--branco);
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .btn:hover {
+      background-color: var(--vinho-escuro);
+    }
+
+    .voltar {
+      display: inline-block;
+      margin-top: 18px;
+      color: var(--vinho);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .aviso {
+      margin-top: 15px;
+      color: var(--cinza);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 600px) {
+      .form-card {
+        padding: 22px;
+      }
+
+      h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topo">
+    <h1>Inscrição no Evento</h1>
+    <p>Centro Universitário Ritter dos Reis — UniRitter</p>
+  </header>
+
+  <main class="container">
+    <section class="form-card">
+      <h2>Preencha seus dados</h2>
+      <p class="subtexto">Complete o formulário para realizar sua inscrição no evento presencial.</p>
+
+      <form id="form-inscricao">
+        <div class="grupo">
+          <label for="nome">Nome completo</label>
+          <input id="nome" name="nome" type="text" placeholder="Digite seu nome completo" required>
+        </div>
+
+        <div class="grupo">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" placeholder="Digite seu e-mail" required>
+        </div>
+
+        <div class="grupo">
+          <label for="curso">Curso</label>
+          <input id="curso" name="curso" type="text" placeholder="Ex.: Psicologia" required>
+        </div>
+
+        <div class="grupo">
+          <label for="instituicao">Instituição</label>
+          <input id="instituicao" name="instituicao" type="text" placeholder="Ex.: UniRitter" required>
+        </div>
+
+        <div class="grupo">
+          <label for="matricula">Número de matrícula (se houver)</label>
+          <input id="matricula" name="matricula" type="text" placeholder="Para alunos da faculdade">
+        </div>
+
+        <button type="submit" class="btn">Enviar inscrição</button>
+      </form>
+
+      <p class="aviso">
+        A inscrição no site não substitui a confirmação de presença, que poderá ser usada posteriormente para emissão de certificado.
+      </p>
+
+      <a class="voltar" href="index.html">← Voltar para a página inicial</a>
+    </section>
+  </main>
+
+  <script>
+    const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbwMKSssB_CYTCkCgxRrA0N-tldnspGpbVHdvbCDIguC29NuxvqtJfeJx2fWDV84dsyqkw/exec";
+    const form = document.getElementById("form-inscricao");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const nome = form.nome.value.trim();
+      const email = form.email.value.trim();
+      const curso = form.curso.value.trim();
+      const instituicao = form.instituicao.value.trim();
+      const matricula = form.matricula.value.trim();
+
+      if (!nome || !email || !curso || !instituicao) {
+        alert("Preencha todos os campos obrigatórios.");
+        return;
+      }
+
+      const data = new URLSearchParams();
+      data.append("nome", nome);
+      data.append("email", email);
+      data.append("curso", curso);
+      data.append("instituicao", instituicao);
+      data.append("matricula", matricula);
+
+      try {
+        const response = await fetch(URL_SCRIPT, {
+          method: "POST",
+          body: data
+        });
+
+        const resultado = await response.text();
+
+        if (resultado.includes("Limite atingido")) {
+          alert("Inscrições encerradas. Limite de participantes atingido.");
+        } else if (resultado.includes("já está inscrito")) {
+          alert("Este e-mail já está inscrito no evento.");
+        } else if (resultado.includes("sucesso")) {
+          alert("Inscrição realizada com sucesso!");
+          form.reset();
+        } else {
+          alert("Não foi possível concluir a inscrição. Verifique o Apps Script.");
+          console.log(resultado);
+        }
+
+      } catch (error) {
+        console.error(error);
+        alert("Falha ao enviar inscrição. Tente novamente.");
+      }
+    });
+  </script>
+
+</body>
+</html>

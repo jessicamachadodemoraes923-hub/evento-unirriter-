@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quem tem direito a direitos?</title>
+
+  <style>
+    :root {
+      --vinho: #7b1e2b;
+      --vinho-escuro: #5a1520;
+      --preto: #111111;
+      --cinza: #555555;
+      --claro: #f8f6f4;
+      --branco: #ffffff;
+      --borda: #ddd;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background-color: var(--claro);
+      color: var(--preto);
+      line-height: 1.6;
+    }
+
+    .topo {
+      background: linear-gradient(135deg, var(--vinho), var(--vinho-escuro));
+      color: var(--branco);
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    .topo .universidade {
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      opacity: 0.95;
+      margin-bottom: 10px;
+    }
+
+    .topo h1 {
+      font-size: 2.3rem;
+      max-width: 900px;
+      margin: 0 auto 15px;
+      line-height: 1.25;
+    }
+
+    .topo p {
+      font-size: 1.08rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 0 20px 40px;
+    }
+
+    .card {
+      background-color: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    }
+
+    h2 {
+      color: var(--vinho);
+      margin-bottom: 16px;
+      font-size: 1.5rem;
+      border-left: 5px solid var(--vinho);
+      padding-left: 12px;
+    }
+
+    p {
+      margin-bottom: 12px;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 14px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .info-box {
+      background: #fafafa;
+      border: 1px solid #ececec;
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .info-box strong {
+      display: block;
+      color: var(--vinho);
+      margin-bottom: 6px;
+    }
+
+    .inscricao-box {
+      text-align: center;
+    }
+
+    .vagas {
+      font-size: 1.15rem;
+      margin: 12px 0 20px;
+      color: var(--preto);
+      font-weight: bold;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      background-color: var(--vinho);
+      color: var(--branco);
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: 0.25s;
+    }
+
+    .btn:hover {
+      background-color: var(--vinho-escuro);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--cinza);
+      font-size: 0.95rem;
+      padding: 25px 15px 40px;
+    }
+
+    @media (max-width: 600px) {
+      .topo h1 {
+        font-size: 1.8rem;
+      }
+
+      .card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topo">
+    <div class="universidade">Centro Universitário Ritter dos Reis — UniRitter</div>
+    <h1>Quem tem direito a direitos?<br>Um olhar interseccional sobre a justiça social</h1>
+    <p>Evento acadêmico presencial do Centro Universitário Ritter dos Reis — UniRitter.</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Sobre o Evento</h2>
+      <p>
+        O Colóquio propõe um espaço de diálogo acadêmico e profissional sobre direitos humanos,
+        justiça social e interseccionalidades, reunindo convidados com trajetórias ligadas ao direito,
+        à filosofia, à cidadania e à responsabilidade social.
+      </p>
+      <p>
+        O presente Colóquio busca compreender como as violações dos direitos humanos interferem nas práticas profissionais do cotidiano,
+        refletindo sobre o papel da psicologia no enfrentamento dessas situações, no acolhimento do sofrimento das pessoas envolvidas
+        e na mediação das relações entre indivíduos, instituições e políticas públicas.
+      </p>
+      <p>
+        A proposta é fomentar reflexões críticas a partir das experiências concretas dos palestrantes,
+        aproximando teoria e prática profissional e fortalecendo o compromisso ético e social diante das múltiplas realidades contemporâneas.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Informações gerais</h2>
+      <div class="info-grid">
+        <div class="info-box">
+          <strong>Título</strong>
+          Quem tem direito a direitos?
+        </div>
+
+        <div class="info-box">
+          <strong>Instituição</strong>
+          Centro Universitário Ritter dos Reis — UniRitter
+        </div>
+
+        <div class="info-box">
+          <strong>Modalidade</strong>
+          Presencial
+        </div>
+
+        <div class="info-box">
+          <strong>Vagas</strong>
+          Limite de 170 participantes
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Data e horário</h2>
+      <p><strong>Data:</strong> 21 de abril de 2026 </p>
+      <p><strong>Horário:</strong> das 19:00 às 22:00</p>
+      <p><strong>Modalidade:</strong> presencial</p>
+      <p><strong>Local:</strong> Rua Orfanotrófio, 555 – Alto Teresópolis, Porto Alegre</p>
+    </section>
+
+    <section class="card">
+      <h2>Convidados</h2>
+      <ul>
+        <li>
+          <strong>Gabriela Garibaldi Schilling</strong><br>
+          Advogada, graduada em Filosofia pelo Centro Universitário Metodista e em Direito pelo Centro Universitário Ritter dos Reis.
+          É pós-graduada em Direito Civil e Processo Civil. Pós-graduanda em Direitos Humanos, Responsabilidade Social e Cidadania Global.
+          Coordenadora Jurídica voluntária da Emancipa Mulher. Assessora Jurídica voluntária da APAC Porto Alegre.
+          Coordenadora Jurídica voluntária da Reciclando Vidas RS.
+        </li>
+
+        <li>
+          <strong>Tatiana Firckel</strong><br>
+          Psicóloga formada pela Pontifícia Universidade Católica do Rio Grande do Sul (PUCRS), com especialização em Gestão em Saúde e intervenção com crianças por meio do sociopsicodrama. Atua como Analista Psicóloga da Polícia Penal desde 2013, com experiência em gestão institucional, tendo exercido a direção do Instituto Penal Feminino de Porto Alegre e da Penitenciária Estadual de Canoas II. Sua trajetória envolve práticas voltadas à interface entre saúde mental, sistema prisional e políticas públicas.
+        </li>
+      </ul>
+    </section>
+
+    <section class="card inscricao-box">
+      <h2>Inscrições</h2>
+      <p>As inscrições são limitadas a 170 participantes.</p>
+      <p id="vagas" class="vagas">Vagas restantes: carregando...</p>
+      <a class="btn" href="inscricao.html">Fazer inscrição</a>
+    </section>
+  </main>
+
+  <footer>
+    Evento acadêmico — UniRitter
+  </footer>
+
+  <script>
+    const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbzXbRkqtrzjpXVtZbftEzx05h-LFVGaJA3uOCNIbrVFdyL0DwCzl4ahaEn5kDWiAmykyg/exec";
+    const TOTAL_VAGAS = 170;
+
+    async function carregarVagas() {
+      try {
+        const response = await fetch(URL_SCRIPT + "?acao=vagas");
+        const data = await response.json();
+
+        if (data.status === "ok") {
+          document.getElementById("vagas").textContent =
+            `Vagas restantes: ${data.vagasRestantes} de ${TOTAL_VAGAS}`;
+        } else {
+          document.getElementById("vagas").textContent =
+            `Vagas totais: ${TOTAL_VAGAS}`;
+        }
+      } catch (error) {
+        document.getElementById("vagas").textContent =
+          `Vagas totais: ${TOTAL_VAGAS}`;
+        console.error(error);
+      }
+    }
+
+    carregarVagas();
+  </script>
+
+</body>
+</html>
